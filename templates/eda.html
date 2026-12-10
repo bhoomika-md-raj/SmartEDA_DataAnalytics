@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2> EDA Operations Dashboard</h2>
+
+<div class="grid">
+
+    <a href="/eda/basic_eda" class="card">
+        Basic EDA
+    </a>
+
+    <a href="/eda/overview" class="card">
+        Overview
+    </a>
+
+    <a href="/eda/missing" class="card">
+        Missing Values
+    </a>
+
+    <a href="/eda/duplicates" class="card">
+        Duplicates
+    </a>
+
+    <a href="/eda/outliers" class="card">
+        Outliers
+    </a>
+
+    <a href="/eda/correlations" class="card">
+        Correlations
+    </a>
+
+    <a href="/eda/categorical" class="card">
+        Categorical
+    </a>
+
+    <a href="/eda/suggestions" class="card">
+        Suggestions
+    </a>
+
+    <a href="/eda/visuals" class="card">
+        Visuals
+    </a>
+
+</div>
+
+<style>
+
+h2{
+    margin-bottom:20px;
+    color:#2c3e50;
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px,1fr));
+
+    gap:20px;
+}
+
+.card{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:18px;
+
+    background:#007bff;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    transition:0.3s ease;
+}
+
+.card:hover{
+
+    background:#0056b3;
+
+    transform:translateY(-3px);
+}
+
+.visual-card{
+
+    background:#28a745;
+}
+
+.visual-card:hover{
+
+    background:#218838;
+}
+
+</style>
+
+{% endblock %}

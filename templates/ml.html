@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f5f6fa;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 5px #ccc;
+        }
+
+        select {
+            padding: 8px;
+            width: 250px;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+        }
+
+        img {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>ML Dashboard</h2>
+
+<!-- ================= TARGET DROPDOWN ================= -->
+<div class="box">
+    <h3>Select Target Column</h3>
+
+    <form method="GET" action="/ml">
+
+        <select name="target" onchange="this.form.submit()">
+
+            {% for col in columns %}
+                <option value="{{ col }}"
+                    {% if col == selected_target %}selected{% endif %}>
+                    {{ col }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+    </form>
+</div>
+
+
+<!-- ================= MODEL RESULTS ================= -->
+{% if results %}
+<div class="box">
+    <h3>Model Comparison</h3>
+
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>Score</th>
+        </tr>
+
+        {% for r in results %}
+        <tr>
+            <td>{{ r.model }}</td>
+            <td>{{ r.score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+
+<!-- ================= BEST MODEL ================= -->
+{% if best %}
+<div class="box">
+    <h3>Best Model</h3>
+    <p><b>{{ best.model }}</b> | Score: {{ best.score }}</p>
+</div>
+{% endif %}
+
+
+<!-- ================= GRAPH ================= -->
+{% if plot %}
+<div class="box">
+    <h3>Model Performance Graph</h3>
+    <img src="/{{ plot }}" width="500">
+</div>
+{% endif %}
+
+
+<!-- ================= CONFUSION MATRIX ================= -->
+{% if cm %}
+<div class="box">
+    <h3>Confusion Matrix</h3>
+    <img src="/{{ cm }}" width="400">
+</div>
+{% endif %}
+
+</body>
+</html>

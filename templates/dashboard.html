@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Home</h2>
+
+<div class="card">
+Rows: {{ rows }} <br>
+Columns: {{ cols }}
+</div>
+
+<div class="card">
+<h3>Columns</h3>
+<ul>
+{% for c in columns %}
+<li>{{ c }}</li>
+{% endfor %}
+</ul>
+</div>
+
+{% endblock %}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Visualization Dashboard</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+            padding:20px;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        .top-box{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0px 0px 5px #ccc;
+            margin-bottom:20px;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0px 0px 5px #ccc;
+            text-align:center;
+        }
+
+        img{
+            width:100%;
+            height:400px;
+            object-fit:contain;
+        }
+
+        label{
+            font-weight:bold;
+        }
+
+        select{
+            width:250px;
+            padding:8px;
+            margin-top:5px;
+            margin-bottom:15px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#3498db;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#2980b9;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>Visualization Dashboard</h2>
+
+<!-- ================= FORM ================= -->
+
+<div class="top-box">
+
+<form method="POST">
+
+    <!-- LIBRARY -->
+    <label>Visualization Library</label><br>
+
+    <select name="library" id="library" onchange="updatePlotOptions()" required>
+
+        <option value="">Select Library</option>
+        <option value="matplotlib">Matplotlib</option>
+        <option value="seaborn">Seaborn</option>
+
+    </select>
+
+    <br>
+
+    <!-- PLOT TYPE -->
+    <label>Plot Type</label><br>
+
+    <select name="plot_type" id="plot_type">
+
+        <!-- Matplotlib -->
+        <option value="line" data-lib="matplotlib">Line Plot</option>
+        <option value="scatter" data-lib="matplotlib">Scatter Plot</option>
+        <option value="histogram" data-lib="matplotlib">Histogram</option>
+        <option value="bar" data-lib="matplotlib">Bar Plot</option>
+
+        <!-- Seaborn -->
+        <option value="box" data-lib="seaborn">Box Plot</option>
+        <option value="count" data-lib="seaborn">Count Plot</option>
+        <option value="violin" data-lib="seaborn">Violin Plot</option>
+        <option value="heatmap" data-lib="seaborn">Heatmap</option>
+
+    </select>
+
+    <br>
+
+    <!-- X COLUMN -->
+    <label>X Column</label><br>
+
+    <select name="x_col">
+
+        {% for col in result.numeric_cols %}
+            <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+
+        {% for col in result.categorical_cols %}
+            <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+
+    </select>
+
+    <br>
+
+    <!-- Y COLUMN -->
+    <label>Y Column</label><br>
+
+    <select name="y_col">
+
+        {% for col in result.numeric_cols %}
+            <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+
+    </select>
+
+    <br>
+
+    <button type="submit">Generate Visualization</button>
+
+</form>
+
+</div>
+
+<!-- ================= RESULT ================= -->
+
+{% if result.type == "normal" %}
+
+<div class="grid">
+
+    {% for chart in result.charts %}
+
+    <div class="card">
+
+        <h3>{{ chart.title }}</h3>
+
+        <img src="/{{ chart.image }}">
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+<!-- ================= ERROR ================= -->
+
+{% if result.type == "error" %}
+
+<div class="card">
+
+    <h3 style="color:red;">
+        {{ result.error }}
+    </h3>
+
+</div>
+
+{% endif %}
+
+<!-- ================= EMPTY ================= -->
+
+{% if result.type == "empty" %}
+
+<div class="card">
+
+    <h3>
+        Select options and generate visualization
+    </h3>
+
+</div>
+
+{% endif %}
+
+<!-- ================= JS FOR DYNAMIC FILTER ================= -->
+
+<script>
+
+function updatePlotOptions() {
+
+    let lib = document.getElementById("library").value;
+    let options = document.getElementById("plot_type").options;
+
+    for (let i = 0; i < options.length; i++) {
+
+        let opt = options[i];
+
+        if (!opt.dataset.lib) continue;
+
+        if (opt.dataset.lib === lib) {
+            opt.style.display = "block";
+        } else {
+            opt.style.display = "none";
+        }
+    }
+
+    // reset selection
+    document.getElementById("plot_type").value = "";
+}
+
+</script>
+
+</body>
+</html>

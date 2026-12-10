@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Smart AI Dataset Cleaning</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 { color: #2c3e50; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        table th {
+            background: #3498db;
+            color: white;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .green { background: #27ae60; }
+        .blue { background: #3498db; }
+        .orange { background: #e67e22; }
+
+        .info-box {
+            display: none;
+            margin-top: 15px;
+            background: #eef5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+
+        .step-box {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .success { color: green; font-weight: bold; }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="card">
+    <h1>Smart AI Dataset Cleaning System</h1>
+    <p>Intelligent preprocessing and automated data cleaning</p>
+</div>
+
+<!-- OVERVIEW -->
+<div class="card">
+
+    <h2>Dataset Overview</h2>
+
+    <p><strong>Rows:</strong> {{ rows }}</p>
+    <p><strong>Columns:</strong> {{ cols }}</p>
+
+    <button onclick="showInfo()" class="btn blue">Dataset Info</button>
+
+    <div id="infoBox" class="info-box">
+
+        <h3>Detailed Dataset Information</h3>
+
+        <p><strong>Original Shape:</strong> {{ report.original_shape }}</p>
+        <p><strong>Cleaned Shape:</strong> {{ report.cleaned_shape }}</p>
+        <p><strong>Numeric Columns:</strong> {{ report.numeric_columns }}</p>
+        <p><strong>Categorical Columns:</strong> {{ report.categorical_columns }}</p>
+        <p><strong>Date Columns:</strong> {{ report.date_columns_detected }}</p>
+        <p><strong>Numeric Converted:</strong> {{ report.numeric_converted_columns }}</p>
+        <p><strong>Duplicates Removed:</strong> {{ report.duplicates_removed }}</p>
+        <p><strong>Low Variance Removed:</strong> {{ report.low_variance_removed }}</p>
+        <p><strong>Scaling:</strong> {{ report.scaling }}</p>
+
+    </div>
+
+</div>
+
+<!-- PREVIEW -->
+<div class="card">
+    <h2>Dataset Preview</h2>
+    {{ preview | safe }}
+</div>
+
+<!-- AI RECOMMENDATIONS -->
+<div class="card">
+
+    <h2>AI Cleaning Recommendations</h2>
+
+    <form action="/perform_cleaning" method="POST">
+
+        <table>
+
+            <tr>
+                <th>Column</th>
+                <th>Datatype</th>
+                <th>Missing %</th>
+                <th>Recommendation</th>
+                <th>Reason</th>
+                <th>User Action</th>
+            </tr>
+
+            {% for rec in recommendations %}
+
+            <tr>
+
+                <td>{{ rec.column }}</td>
+                <td>{{ rec.dtype }}</td>
+                <td>{{ rec.missing }}</td>
+                <td class="success">{{ rec.recommendation }}</td>
+                <td>{{ rec.reason }}</td>
+
+                <td>
+
+                    <select name="{{ rec.column }}">
+
+                        <option value="ignore">Ignore</option>
+
+                        <option value="mean">Mean Fill</option>
+                        <option value="median">Median Fill</option>
+                        <option value="mode">Mode Fill</option>
+                        <option value="ffill">Forward Fill</option>
+                        <option value="bfill">Backward Fill</option>
+
+                        <option value="label_encode">Label Encoding</option>
+                        <option value="onehot_encode">OneHot Encoding</option>
+                        <option value="frequency_encode">Frequency Encoding</option>
+
+                        <option value="convert_numeric">Convert To Numeric</option>
+                        <option value="convert_string">Convert To String</option>
+                        <option value="convert_datetime">Convert To Datetime</option>
+
+                        <option value="extract_date">Extract Date Features</option>
+
+                        <option value="standard_scaler">StandardScaler</option>
+                        <option value="minmax_scaler">MinMaxScaler</option>
+                        <option value="robust_scaler">RobustScaler</option>
+
+                        <option value="drop_column">Drop Column</option>
+
+                    </select>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <button type="submit" class="btn green">
+            Perform Smart Cleaning
+        </button>
+
+    </form>
+
+</div>
+
+<!-- CLEANING REPORT -->
+{% if cleaning_done %}
+
+<div class="card">
+
+    <h2>Cleaning Report</h2>
+
+    <ul>
+        {% for step in steps %}
+        <li>{{ step }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/{{ file }}" download>
+        <button class="btn orange">Download Cleaned Dataset</button>
+    </a>
+
+</div>
+
+{% endif %}
+
+<script>
+
+function showInfo(){
+
+    let box = document.getElementById("infoBox");
+
+    if(box.style.display === "none" || box.style.display === ""){
+        box.style.display = "block";
+    } else {
+        box.style.display = "none";
+    }
+}
+
+</script>
+
+</body>
+
+</html>
