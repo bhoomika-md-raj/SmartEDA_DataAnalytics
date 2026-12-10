@@ -29,22 +29,18 @@ A web-based platform that automates the complete data analytics workflow, from r
 
 ## Project Structure
 
-```
+~~~
 SmartEDA_DataAnalytics/
 ├── app.py
+├── eda.py
+├── run_clean.py
+├── requirements.txt
+├── cleaned_data.csv
 ├── services/
-│   ├── loader.py
-│   ├── preprocess.py
-│   ├── eda_service.py
-│   ├── feature_engineering.py
-│   ├── anomaly.py
-│   ├── automl.py
-│   ├── ml_service.py
-│   └── dashboard_service.py
 ├── templates/
-├── data/
-└── reports/
-```
+├── static/
+└── data/
+~~~
 
 ## Tech Stack
 
@@ -52,19 +48,19 @@ Python, Flask, Pandas, NumPy, Scikit-learn, Bootstrap, HTML/CSS, JavaScript
 
 ## Installation
 
-```bash
+~~~bash
 git clone https://github.com/bhoomika-md-raj/SmartEDA_DataAnalytics.git
 cd SmartEDA_DataAnalytics
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-```
+~~~
 
 ## Usage
 
-```bash
+~~~bash
 python app.py
-```
+~~~
 
 Open `http://127.0.0.1:5000` in your browser, upload a dataset, and move through cleaning, EDA, and model training.
 
